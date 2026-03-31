@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JewelLux</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins;background:#f8f5f2;color:#333}
+header{display:flex;justify-content:space-between;padding:20px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+h1{color:#b48a5a}
+nav a{margin:0 10px;text-decoration:none;color:#333}
+.hero{height:60vh;background:url('https://images.unsplash.com/photo-1611591437281-460bfbe1220a') center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff}
+.btn{padding:8px 16px;background:#b48a5a;color:#fff;border:none;border-radius:20px;cursor:pointer;margin:3px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:40px}
+.card{background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);text-align:center}
+.card img{width:100%;border-radius:10px}
+.hidden{display:none}
+.cart-page{padding:40px}
+.form-box{max-width:300px;margin:40px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+</style>
+</head>
+<body>
+
+<header>
+<h1>JewelLux</h1>
+<nav>
+<a href="#" onclick="showHome()">Home</a>
+<a href="#" onclick="showCartPage()">Cart</a>
+<a href="#" onclick="showLogin()">Login</a>
+<a href="#" onclick="showSignup()">Signup</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h2>Elegant Jewelry</h2>
+<button class="btn">Shop Now</button>
+</section>
+
+<section class="products" id="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338">
+<h3>Pearl Bracelet</h3>
+<p>₹1999</p>
+<p>⭐⭐⭐⭐☆</p>
+<button class="btn" onclick="addToCart('Gold Ring',1999)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f">
+<h3>Necklace</h3>
+<p>₹2999</p>
+<p>⭐⭐⭐⭐⭐</p>
+<button class="btn" onclick="addToCart('Necklace',2999)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1608042314453-ae338d80c427">
+<h3>Ring Set</h3>
+<p>₹1499</p>
+<p>⭐⭐⭐⭐☆</p>
+<button class="btn" onclick="addToCart('Bracelet',1499)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908">
+<h3>Earring</h3>
+<p>₹4999</p>
+<p>⭐⭐⭐⭐⭐</p>
+<button class="btn" onclick="addToCart('Diamond Ring',4999)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638">
+<h3>Earrings</h3>
+<p>₹999</p>
+<p>⭐⭐⭐⭐☆</p>
+<button class="btn" onclick="addToCart('Earrings',999)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d">
+<h3>Gold Chain</h3>
+<p>₹3499</p>
+<p>⭐⭐⭐⭐☆</p>
+<button class="btn" onclick="addToCart('Gold Chain',3499)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1589128777073-263566ae5e4d">
+<h3>Dia Necklace</h3>
+<p>₹2599</p>
+<p>⭐⭐⭐⭐☆</p>
+<button class="btn" onclick="addToCart('Pearl Necklace',2599)">Add</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0">
+<h3>Silver Ring</h3>
+<p>₹1299</p>
+<p>⭐⭐⭐⭐☆</p>
+<button class="btn" onclick="addToCart('Silver Ring',1299)">Add</button>
+</div>
+
+</section>
+
+<div class="cart-page hidden" id="cartPage">
+<h2>Your Cart</h2>
+<ul id="cartItems"></ul>
+<p id="total"></p>
+<button class="btn" onclick="checkout()">Checkout</button>
+</div>
+
+<div class="form-box hidden" id="login">
+<h2>Login</h2>
+<input placeholder="Username">
+<input placeholder="Password">
+<button class="btn">Login</button>
+</div>
+
+<div class="form-box hidden" id="signup">
+<h2>Signup</h2>
+<input placeholder="Username">
+<input placeholder="Email">
+<input placeholder="Password">
+<button class="btn">Signup</button>
+</div>
+
+<div class="form-box hidden" id="checkoutPage">
+<h2>Checkout</h2>
+<input placeholder="Full Name">
+<input placeholder="Address">
+<input placeholder="Card Number">
+<button class="btn" onclick="placeOrder()">Place Order</button>
+</div>
+
+<script>
+let cart=[];
+
+function addToCart(name,price){
+let found=cart.find(item=>item.name===name);
+if(found){found.qty++}
+else{cart.push({name,price,qty:1})}
+alert(name+' added');
+}
+
+function showCartPage(){hideAll();document.getElementById('cartPage').classList.remove('hidden');renderCart();}
+
+function renderCart(){
+let list=document.getElementById('cartItems');
+let total=0;
+list.innerHTML='';
+cart.forEach((item,index)=>{
+let li=document.createElement('li');
+li.innerHTML=`${item.name} - ₹${item.price} x ${item.qty} 
+<button onclick="changeQty(${index},1)">+</button>
+<button onclick="changeQty(${index},-1)">-</button>
+<button onclick="removeItem(${index})">Remove</button>`;
+list.appendChild(li);
+total+=item.price*item.qty;
+});
+document.getElementById('total').innerText='Total: ₹'+total;
+}
+
+function changeQty(i,val){
+cart[i].qty+=val;
+if(cart[i].qty<=0)cart.splice(i,1);
+renderCart();
+}
+
+function removeItem(i){cart.splice(i,1);renderCart();}
+
+function checkout(){hideAll();document.getElementById('checkoutPage').classList.remove('hidden');}
+
+function placeOrder(){alert('Order Placed Successfully!');cart=[];showHome();}
+
+function showLogin(){hideAll();document.getElementById('login').classList.remove('hidden');}
+function showSignup(){hideAll();document.getElementById('signup').classList.remove('hidden');}
+function showHome(){hideAll();document.getElementById('home').classList.remove('hidden');document.getElementById('products').classList.remove('hidden');}
+
+function hideAll(){
+['home','products','login','signup','cartPage','checkoutPage'].forEach(id=>{
+document.getElementById(id).classList.add('hidden')});
+}
+</script>
+
+</body>
+</html>
